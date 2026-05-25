@@ -302,6 +302,22 @@
     }
     .ms-item-action::before { content: '↗'; }
 
+    /* ── DEMO CTA ── */
+    #demo-cta { padding: 72px 0; background: linear-gradient(135deg, #0d1526 0%, #0a1020 100%); border-top: 1px solid rgba(6,182,212,0.15); border-bottom: 1px solid rgba(6,182,212,0.15); }
+    .demo-cta-wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .demo-cta-left { flex: 1; min-width: 280px; }
+    .demo-cta-left h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; color: var(--text); }
+    .demo-cta-left p { color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 420px; }
+    .demo-pulse { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .demo-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,0.5); animation: pulse-ring 1.5s ease-out infinite; flex-shrink: 0; }
+    @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .demo-live-text { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #22c55e; }
+    .demo-cta-right { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .demo-phone-link { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(37,99,235,0.1)); border: 1.5px solid rgba(6,182,212,0.5); border-radius: 16px; padding: 20px 36px; font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; font-family: var(--font-head); color: var(--cyan); text-decoration: none; letter-spacing: -0.01em; transition: all 0.2s; white-space: nowrap; }
+    .demo-phone-link svg { color: var(--cyan); flex-shrink: 0; }
+    .demo-phone-link:hover { background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(37,99,235,0.2)); border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(6,182,212,0.2); }
+    .demo-note { font-size: 13px; color: var(--muted); text-align: center; }
+
     /* ── OFFER ── */
     #offer { padding: 96px 0; background: var(--navy); }
     .offer-wrap {
@@ -464,7 +480,6 @@
     .sl-msg { display: flex; gap: 12px; }
     .sl-av { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; }
     .sl-av-bot { background: linear-gradient(135deg, var(--blue), var(--cyan)); }
-    .sl-av-sarah { background: linear-gradient(135deg, #10b981, #34d399); }
     .sl-right { flex: 1; min-width: 0; }
     .sl-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
     .sl-sender { font-size: 14px; font-weight: 700; color: var(--text); font-family: var(--font-head); }
@@ -524,7 +539,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.89 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.8 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Book a Free 20-Min Strategy Call
           </a>
-          <a href="#how" class="btn-ghost">See How It Works →</a>
+          <a href="tel:+14253807366" class="btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.89 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.8 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Hear the AI Live →
+          </a>
         </div>
         <div class="hero-proof">
           <div class="proof-item">
@@ -861,17 +879,30 @@
               <div class="sl-text">Good morning <span class="mention">@sarah</span> — overnight summary: <strong>3 calls captured</strong> · 2 leads · 1 maintenance. All answered in under 2 rings. Full details in your email.</div>
             </div>
           </div>
-          <div class="sl-msg">
-            <div class="sl-av sl-av-sarah">S</div>
-            <div class="sl-right">
-              <div class="sl-head">
-                <span class="sl-sender">Sarah K.</span>
-                <span class="sl-ts">8:12 AM</span>
-              </div>
-              <div class="sl-text">This thing is a lifesaver honestly. Already emailed Priya this morning 🙌</div>
-            </div>
-          </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO CTA ── -->
+<section id="demo-cta">
+  <div class="container">
+    <div class="demo-cta-wrap">
+      <div class="demo-cta-left">
+        <div class="demo-pulse">
+          <span class="demo-dot"></span>
+          <span class="demo-live-text">Live Demo</span>
+        </div>
+        <h2>Hear the AI answer — right now.</h2>
+        <p>Call this number after hours and experience exactly what your tenants and prospects would hear. No setup, no sales call.</p>
+      </div>
+      <div class="demo-cta-right">
+        <a href="tel:+14253807366" class="demo-phone-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.89 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.8 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (425) 380-7366
+        </a>
+        <p class="demo-note">Tap to call from your phone, or dial manually.</p>
       </div>
     </div>
   </div>
