@@ -39,7 +39,8 @@
       color: var(--text);
       font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.75;
+      letter-spacing: 0.01em;
       overflow-x: hidden;
     }
 
@@ -146,7 +147,7 @@
     h1 {
       font-family: var(--font-head); font-weight: 800;
       font-size: clamp(32px, 3.4vw, 54px);
-      line-height: 1.08; letter-spacing: -0.03em;
+      line-height: 1.15; letter-spacing: -0.02em;
       color: var(--text); margin-bottom: 22px;
     }
     h1 em {
@@ -232,7 +233,7 @@
     h2 {
       font-family: var(--font-head); font-weight: 800;
       font-size: clamp(28px, 3.5vw, 46px);
-      line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 14px;
+      line-height: 1.18; letter-spacing: -0.015em; margin-bottom: 14px;
     }
     .section-sub { font-size: 17px; color: var(--muted); max-width: 520px; margin: 0 auto; font-weight: 300; }
 
@@ -500,6 +501,41 @@
     .sl-div-text { font-size: 11px; color: var(--muted); white-space: nowrap; }
     .sl-reaction { display: inline-flex; align-items: center; gap: 4px; background: var(--navy-light); border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; font-size: 13px; color: var(--muted); margin-top: 6px; margin-right: 4px; }
 
+    /* ── NEWSLETTER ── */
+    #newsletter { padding: 72px 0; background: var(--navy-mid); }
+    .newsletter-wrap {
+      max-width: 620px; margin: 0 auto; text-align: center;
+    }
+    .newsletter-wrap h2 { font-size: clamp(22px, 3vw, 34px); margin-bottom: 10px; }
+    .newsletter-wrap p { color: var(--muted); font-size: 16px; margin-bottom: 28px; line-height: 1.7; }
+    .newsletter-form { display: flex; gap: 10px; max-width: 480px; margin: 0 auto 16px; }
+    .newsletter-input {
+      flex: 1; background: var(--navy-card); border: 1px solid var(--border);
+      color: var(--text); font-family: var(--font-body); font-size: 15px;
+      padding: 13px 18px; border-radius: 99px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-input:focus { border-color: rgba(37,99,235,0.5); }
+    .newsletter-input::placeholder { color: var(--muted); }
+    .newsletter-submit {
+      background: var(--blue); color: #fff; border: none; cursor: pointer;
+      font-family: var(--font-head); font-weight: 700; font-size: 14px;
+      padding: 13px 24px; border-radius: 99px; white-space: nowrap;
+      transition: background 0.2s, transform 0.18s;
+    }
+    .newsletter-submit:hover { background: var(--blue-light); transform: translateY(-1px); }
+    .newsletter-note { font-size: 12px; color: var(--muted); }
+    .newsletter-success { display: none; color: #34d399; font-size: 15px; font-weight: 600; margin-top: 8px; }
+    @media(max-width:500px){ .newsletter-form{ flex-direction: column; border-radius: var(--radius); } .newsletter-input, .newsletter-submit { border-radius: 99px; } }
+
+    /* ── CONTACT BAR ── */
+    .contact-bar {
+      text-align: center; padding: 20px 0 0;
+      font-size: 14px; color: var(--muted);
+    }
+    .contact-bar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .contact-bar a:hover { text-decoration: underline; }
+
     /* ── FADE IN ── */
     .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .fade-up.visible { opacity: 1; transform: none; }
@@ -541,7 +577,7 @@
           </a>
           <a href="tel:+14253807366" class="btn-ghost">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.89 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.8 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            Hear the AI Live →
+            Call (425) 380-7366
           </a>
         </div>
         <div class="hero-proof">
@@ -1055,6 +1091,23 @@
   </div>
 </section>
 
+<!-- ── NEWSLETTER ── -->
+<section id="newsletter">
+  <div class="container">
+    <div class="newsletter-wrap">
+      <div class="tag" style="margin: 0 auto 20px; display: inline-flex;">Stay in the Loop</div>
+      <h2>Get practical AI tips for property managers.</h2>
+      <p>Short, actionable emails on using AI to run a tighter operation — no fluff. Plus occasional updates on new tools and offers from Sound Automations.</p>
+      <form class="newsletter-form" onsubmit="submitNewsletter(event)">
+        <input type="email" class="newsletter-input" placeholder="your@email.com" required />
+        <button type="submit" class="newsletter-submit">Subscribe →</button>
+      </form>
+      <p class="newsletter-note">No spam. Unsubscribe anytime. Questions? Email <a href="mailto:blake@soundautomations.com" style="color:var(--accent);">blake@soundautomations.com</a></p>
+      <p class="newsletter-success" id="newsletter-success">✓ You're in! Check your inbox for a confirmation.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ── FOOTER ── -->
 <footer>
   <div class="container footer-inner">
@@ -1067,12 +1120,19 @@
     <p class="footer-copy">© 2025 Sound Automations. All rights reserved.</p>
     <div class="footer-links">
       <a href="index.html">← Main Site</a>
-      <a href="mailto:hello@soundautomations.com">hello@soundautomations.com</a>
+      <a href="mailto:blake@soundautomations.com">blake@soundautomations.com</a>
     </div>
   </div>
 </footer>
 
 <script>
+  function submitNewsletter(e) {
+    e.preventDefault();
+    // TODO: connect to your email service (ConvertKit, Mailchimp, etc.)
+    e.target.style.display = 'none';
+    document.getElementById('newsletter-success').style.display = 'block';
+  }
+
   function switchTab(name, btn) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));

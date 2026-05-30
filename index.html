@@ -39,7 +39,8 @@
       color: var(--text);
       font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.75;
+      letter-spacing: 0.01em;
       overflow-x: hidden;
     }
 
@@ -159,7 +160,7 @@
     h1 {
       font-family: var(--font-head); font-weight: 800;
       font-size: clamp(32px, 3.2vw, 52px);
-      line-height: 1.1; letter-spacing: -0.03em;
+      line-height: 1.15; letter-spacing: -0.02em;
       color: var(--text);
       margin-bottom: 20px;
     }
@@ -244,7 +245,7 @@
     h2 {
       font-family: var(--font-head); font-weight: 800;
       font-size: clamp(30px, 4vw, 50px);
-      line-height: 1.1; letter-spacing: -0.025em;
+      line-height: 1.18; letter-spacing: -0.015em;
       margin-bottom: 16px;
     }
     .section-sub { font-size: 18px; color: var(--muted); max-width: 540px; margin: 0 auto; font-weight: 300; }
@@ -439,6 +440,36 @@
     .footer-links { display: flex; gap: 24px; }
     .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--text); }
+
+    /* ── DEMO CTA (home page) ── */
+    #demo-cta { padding: 72px 0; background: linear-gradient(135deg, #0d1526 0%, #0a1020 100%); border-top: 1px solid rgba(6,182,212,0.15); border-bottom: 1px solid rgba(6,182,212,0.15); }
+    .demo-cta-wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .demo-cta-left { flex: 1; min-width: 280px; }
+    .demo-cta-left h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; color: var(--text); }
+    .demo-cta-left p { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 420px; }
+    .demo-pulse { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .demo-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; animation: pulse-ring 1.5s ease-out infinite; flex-shrink: 0; }
+    @keyframes pulse-ring { 0%{box-shadow:0 0 0 0 rgba(34,197,94,0.5)} 70%{box-shadow:0 0 0 8px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
+    .demo-live-text { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #22c55e; }
+    .demo-cta-right { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .demo-phone-link { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(37,99,235,0.1)); border: 1.5px solid rgba(6,182,212,0.5); border-radius: 16px; padding: 20px 36px; font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; font-family: var(--font-head); color: var(--cyan); text-decoration: none; letter-spacing: -0.01em; transition: all 0.2s; white-space: nowrap; }
+    .demo-phone-link:hover { background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(37,99,235,0.2)); border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(6,182,212,0.2); }
+    .demo-note { font-size: 13px; color: var(--muted); text-align: center; }
+
+    /* ── NEWSLETTER ── */
+    #newsletter { padding: 72px 0; background: var(--navy); }
+    .newsletter-wrap { max-width: 620px; margin: 0 auto; text-align: center; }
+    .newsletter-wrap h2 { font-size: clamp(22px, 3vw, 34px); margin-bottom: 10px; }
+    .newsletter-wrap p { color: var(--muted); font-size: 16px; margin-bottom: 28px; line-height: 1.7; }
+    .newsletter-form { display: flex; gap: 10px; max-width: 480px; margin: 0 auto 16px; }
+    .newsletter-input { flex: 1; background: var(--navy-card); border: 1px solid var(--border); color: var(--text); font-family: var(--font-body); font-size: 15px; padding: 13px 18px; border-radius: 99px; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: rgba(37,99,235,0.5); }
+    .newsletter-input::placeholder { color: var(--muted); }
+    .newsletter-submit { background: var(--blue); color: #fff; border: none; cursor: pointer; font-family: var(--font-head); font-weight: 700; font-size: 14px; padding: 13px 24px; border-radius: 99px; white-space: nowrap; transition: background 0.2s, transform 0.18s; }
+    .newsletter-submit:hover { background: var(--blue-light); transform: translateY(-1px); }
+    .newsletter-note { font-size: 12px; color: var(--muted); }
+    .newsletter-success { display: none; color: #34d399; font-size: 15px; font-weight: 600; margin-top: 8px; }
+    @media(max-width:500px){ .newsletter-form{ flex-direction: column; } .newsletter-input, .newsletter-submit { border-radius: 99px; } }
 
     /* ── FADE-IN ANIMATION ── */
     .fade-up {
@@ -800,6 +831,46 @@
   </div>
 </section>
 
+<!-- ── DEMO CTA ── -->
+<section id="demo-cta">
+  <div class="container">
+    <div class="demo-cta-wrap">
+      <div class="demo-cta-left">
+        <div class="demo-pulse">
+          <span class="demo-dot"></span>
+          <span class="demo-live-text">Live Demo</span>
+        </div>
+        <h2>Hear the AI answer — right now.</h2>
+        <p>Call this number and experience the AI voice agent yourself. No setup, no sales call. This is exactly what your callers would hear.</p>
+      </div>
+      <div class="demo-cta-right">
+        <a href="tel:+14253807366" class="demo-phone-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.89 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.8 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (425) 380-7366
+        </a>
+        <p class="demo-note">Tap to call from your phone, or dial manually.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section id="newsletter">
+  <div class="container">
+    <div class="newsletter-wrap">
+      <div class="tag" style="margin: 0 auto 20px; display: inline-flex;">Free Newsletter</div>
+      <h2>AI tips for small business owners — in plain English.</h2>
+      <p>Short, actionable emails on using AI to save time, capture more leads, and run a tighter operation. No hype, no fluff.</p>
+      <form class="newsletter-form" onsubmit="submitNewsletter(event)">
+        <input type="email" class="newsletter-input" placeholder="your@email.com" required />
+        <button type="submit" class="newsletter-submit">Subscribe →</button>
+      </form>
+      <p class="newsletter-note">No spam. Unsubscribe anytime. Questions? <a href="mailto:blake@soundautomations.com" style="color:var(--accent);">blake@soundautomations.com</a></p>
+      <p class="newsletter-success" id="newsletter-success">✓ You're in! Check your inbox for a confirmation.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ── FINAL CTA ── -->
 <section id="cta">
   <div class="cta-bg"></div>
@@ -826,13 +897,20 @@
     </a>
     <p class="footer-copy">© 2025 Sound Automations. All rights reserved.</p>
     <div class="footer-links">
-      <a href="mailto:hello@soundautomations.com">hello@soundautomations.com</a>
+      <a href="mailto:blake@soundautomations.com">blake@soundautomations.com</a>
       <a href="#cta">Book a Call</a>
     </div>
   </div>
 </footer>
 
 <script>
+  function submitNewsletter(e) {
+    e.preventDefault();
+    // TODO: connect to your email service (ConvertKit, Mailchimp, etc.)
+    e.target.style.display = 'none';
+    document.getElementById('newsletter-success').style.display = 'block';
+  }
+
   // FAQ Toggle
   function toggleFaq(el) {
     const item = el.parentElement;
